@@ -1,0 +1,9 @@
+# macOS junk
+.DS_Store
+__MACOSX/
+._*
+
+# Editor / OS
+Thumbs.db
+*.swp
+*~

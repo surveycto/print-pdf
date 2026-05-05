@@ -1,78 +1,184 @@
 /* PDF Plugin Scoped Styles - all selectors scoped to #pdf-plugin-root to avoid conflicts */
 
+#pdf-plugin-root {
+    --pdf-primary: #2563eb;
+    --pdf-primary-hover: #1d4ed8;
+    --pdf-primary-active: #1e40af;
+    --pdf-text: #111827;
+    --pdf-muted: #6b7280;
+    --pdf-border: #d1d5db;
+    --pdf-bg-soft: #f3f4f6;
+    --pdf-success-text: #15803d;
+    --pdf-success-bg: #f0fdf4;
+    --pdf-success-border: #16a34a;
+    --pdf-error-text: #b91c1c;
+    --pdf-error-bg: #fef2f2;
+    --pdf-error-border: #dc2626;
+    --pdf-radius: 6px;
+    --pdf-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --pdf-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --pdf-focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.35);
+}
+
+#pdf-plugin-root,
+#pdf-plugin-root *,
+#pdf-plugin-root *::before,
+#pdf-plugin-root *::after {
+    box-sizing: border-box;
+}
+
+#pdf-plugin-root [hidden] {
+    display: none !important;
+}
+
+#pdf-plugin-root .pdf-media-image {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 8px 0;
+}
+
+#pdf-plugin-root .pdf-media-audio {
+    width: 100%;
+    margin: 8px 0;
+}
+
+#pdf-plugin-root .pdf-media-video {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 8px 0;
+}
+
 #pdf-plugin-root .pdf-container {
-    margin: 20px 0;
+    margin: 16px 0;
 }
 
 #pdf-plugin-root .pdf-button-group {
     display: flex;
     gap: 10px;
-    margin-bottom: 15px;
+    margin-bottom: 12px;
     flex-wrap: wrap;
 }
 
 #pdf-plugin-root .pdf-btn {
-    border: none;
-    padding: 10px 15px;
-    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 1px solid transparent;
+    border-radius: var(--pdf-radius);
     font-size: 16px;
+    font-weight: 500;
+    line-height: 1.2;
     cursor: pointer;
-    transition: background-color 0.3s;
+    transition: background-color 0.15s ease, border-color 0.15s ease,
+                color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+    background-color: transparent;
+    color: var(--pdf-text);
 }
 
 #pdf-plugin-root .pdf-btn:focus {
-    outline: 2px solid #2980b9;
-    outline-offset: 2px;
+    outline: none;
+    box-shadow: var(--pdf-focus-ring);
 }
 
-#pdf-plugin-root .pdf-preview-btn {
-    background-color: #2ecc71;
-    color: white;
+#pdf-plugin-root .pdf-btn:focus:not(:focus-visible) {
+    box-shadow: none;
 }
 
-#pdf-plugin-root .pdf-preview-btn:hover {
-    background-color: #27ae60;
+#pdf-plugin-root .pdf-btn:focus-visible {
+    box-shadow: var(--pdf-focus-ring);
 }
 
-#pdf-plugin-root .pdf-create-btn {
-    background-color: #3498db;
-    color: white;
+#pdf-plugin-root .pdf-btn:not(:disabled):hover {
+    transform: translateY(-1px);
+    box-shadow: var(--pdf-shadow-sm);
 }
 
-#pdf-plugin-root .pdf-create-btn:hover {
-    background-color: #2980b9;
+#pdf-plugin-root .pdf-btn:not(:disabled):active {
+    transform: translateY(0);
+    box-shadow: none;
 }
 
-#pdf-plugin-root .pdf-cancel-btn {
-    background-color: #e74c3c;
-    color: white;
+#pdf-plugin-root .pdf-btn-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
 }
 
-#pdf-plugin-root .pdf-cancel-btn:hover {
-    background-color: #c0392b;
+#pdf-plugin-root .pdf-btn-primary {
+    background-color: var(--pdf-primary);
+    border-color: var(--pdf-primary);
+    color: #fff;
+}
+
+#pdf-plugin-root .pdf-btn-primary:not(:disabled):hover {
+    background-color: var(--pdf-primary-hover);
+    border-color: var(--pdf-primary-hover);
+}
+
+#pdf-plugin-root .pdf-btn-primary:not(:disabled):active {
+    background-color: var(--pdf-primary-active);
+    border-color: var(--pdf-primary-active);
+}
+
+#pdf-plugin-root .pdf-btn-secondary {
+    background-color: transparent;
+    border-color: var(--pdf-primary);
+    color: var(--pdf-primary);
+}
+
+#pdf-plugin-root .pdf-btn-secondary:not(:disabled):hover {
+    background-color: rgba(37, 99, 235, 0.08);
+    color: var(--pdf-primary-hover);
+}
+
+#pdf-plugin-root .pdf-btn-secondary:not(:disabled):active {
+    background-color: rgba(37, 99, 235, 0.14);
+}
+
+#pdf-plugin-root .pdf-btn-neutral {
+    background-color: var(--pdf-bg-soft);
+    border-color: var(--pdf-border);
+    color: var(--pdf-text);
+}
+
+#pdf-plugin-root .pdf-btn-neutral:not(:disabled):hover {
+    background-color: #e5e7eb;
+}
+
+#pdf-plugin-root .pdf-btn-neutral:not(:disabled):active {
+    background-color: #d1d5db;
 }
 
 #pdf-plugin-root .pdf-btn:disabled {
-    background-color: #95a5a6;
+    opacity: 0.55;
     cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
 }
 
-#pdf-plugin-root .pdf-loading {
+/* Inline button spinner — replaces the icon in the active button while busy. */
+#pdf-plugin-root .pdf-btn-spinner {
     display: none;
-    margin: 10px 0;
-    align-items: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    animation: pdf-spin 0.8s linear infinite;
+    flex-shrink: 0;
 }
 
-#pdf-plugin-root .pdf-spinner {
-    border: 4px solid rgba(0, 0, 0, 0.1);
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    border-left-color: #3498db;
-    animation: pdf-spin 1s linear infinite;
+#pdf-plugin-root .pdf-btn[aria-busy="true"] .pdf-btn-spinner {
     display: inline-block;
-    vertical-align: middle;
-    margin-right: 10px;
+}
+
+#pdf-plugin-root .pdf-btn[aria-busy="true"] .pdf-btn-icon {
+    display: none;
 }
 
 @keyframes pdf-spin {
@@ -80,146 +186,233 @@
     100% { transform: rotate(360deg); }
 }
 
-#pdf-plugin-root .pdf-error {
-    color: #e74c3c;
-    margin: 10px 0;
-    font-weight: 500;
+#pdf-plugin-root .pdf-readonly-note {
+    margin: 8px 0;
+    padding: 10px 12px;
+    border-radius: var(--pdf-radius);
+    background-color: var(--pdf-bg-soft);
+    border-left: 3px solid var(--pdf-muted);
+    color: var(--pdf-muted);
+    font-style: italic;
 }
 
-#pdf-plugin-root .pdf-result {
-    color: #27ae60;
-    margin: 10px 0;
-    font-weight: 500;
+#pdf-plugin-root .pdf-hint {
+    margin: 8px 0;
+    color: var(--pdf-muted);
+    font-size: 0.9em;
 }
 
-/* Modal Styles */
+#pdf-plugin-root .pdf-status {
+    margin: 10px 0;
+    padding: 10px 12px;
+    border-radius: var(--pdf-radius);
+    font-weight: 500;
+    border-left: 3px solid transparent;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+#pdf-plugin-root .pdf-status::before {
+    flex-shrink: 0;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+#pdf-plugin-root .pdf-status-success {
+    color: var(--pdf-success-text);
+    background-color: var(--pdf-success-bg);
+    border-left-color: var(--pdf-success-border);
+}
+
+#pdf-plugin-root .pdf-status-success::before {
+    content: "\2713";
+}
+
+#pdf-plugin-root .pdf-status-error {
+    color: var(--pdf-error-text);
+    background-color: var(--pdf-error-bg);
+    border-left-color: var(--pdf-error-border);
+}
+
+#pdf-plugin-root .pdf-status-error::before {
+    content: "\26A0";
+}
+
+/* Modal */
+
 #pdf-plugin-root .pdf-modal {
     display: none;
     position: fixed;
     z-index: 10000;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    overflow: auto;
-    background-color: rgba(0, 0, 0, 0.6);
+    inset: 0;
+    overflow-y: auto;
+    background-color: rgba(15, 23, 42, 0.55);
+    padding: 12px;
+}
+
+#pdf-plugin-root .pdf-modal.is-open {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
 }
 
 #pdf-plugin-root .pdf-modal-content {
-    background-color: #fefefe;
-    margin: 5% auto;
+    background-color: #fff;
+    width: 100%;
+    max-width: min(900px, calc(100vw - 24px));
+    margin: 5vh auto;
     padding: 20px;
-    border: 1px solid #888;
-    width: 80%;
-    max-width: 900px;
-    border-radius: 5px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    box-shadow: var(--pdf-shadow-md);
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 48px);
 }
 
 #pdf-plugin-root .pdf-modal-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid #eee;
-    padding-bottom: 10px;
-    margin-bottom: 15px;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    gap: 12px;
 }
 
-#pdf-plugin-root .pdf-modal-header h2 {
+#pdf-plugin-root .pdf-modal-title {
     margin: 0;
-    font-size: 1.5em;
+    font-size: 1.25em;
+    color: var(--pdf-text);
 }
 
-#pdf-plugin-root .close-modal {
+#pdf-plugin-root .pdf-close-modal {
     background: none;
-    border: none;
-    color: #aaa;
-    font-size: 28px;
-    font-weight: bold;
+    border: 1px solid transparent;
+    color: var(--pdf-muted);
     cursor: pointer;
-    padding: 0 5px;
-    line-height: 1;
+    padding: 8px;
+    border-radius: var(--pdf-radius);
+    line-height: 0;
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-#pdf-plugin-root .close-modal:hover,
-#pdf-plugin-root .close-modal:focus {
-    color: #000;
+#pdf-plugin-root .pdf-close-modal svg {
+    width: 18px;
+    height: 18px;
+}
+
+#pdf-plugin-root .pdf-close-modal:hover {
+    background-color: var(--pdf-bg-soft);
+    color: var(--pdf-text);
+}
+
+#pdf-plugin-root .pdf-close-modal:focus {
     outline: none;
-}
-
-#pdf-plugin-root .close-modal:focus {
-    outline: 2px solid #2980b9;
-    outline-offset: 2px;
+    box-shadow: var(--pdf-focus-ring);
 }
 
 #pdf-plugin-root .pdf-modal-body {
-    max-height: 70vh;
+    flex: 1 1 auto;
     overflow-y: auto;
-    margin-bottom: 15px;
+    margin-bottom: 14px;
+    min-height: 0;
 }
 
 #pdf-plugin-root .pdf-modal-footer {
     display: flex;
     justify-content: flex-end;
     gap: 10px;
-    border-top: 1px solid #eee;
-    padding-top: 15px;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 14px;
 }
 
-#pdf-plugin-root #preview-container {
+#pdf-plugin-root #pdf-preview-container {
     width: 100%;
     min-height: 300px;
-    background-color: #f9f9f9;
-    border: 1px solid #ddd;
+    background-color: #f9fafb;
+    border: 1px solid var(--pdf-border);
+    border-radius: var(--pdf-radius);
     display: flex;
-    align-items: center;
+    align-items: stretch;
     justify-content: center;
+    overflow: hidden;
 }
 
-#pdf-plugin-root #preview-container canvas {
+#pdf-plugin-root #pdf-preview-container canvas {
     max-width: 100%;
     height: auto !important;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--pdf-shadow-sm);
 }
 
-#pdf-plugin-root #preview-container iframe {
+#pdf-plugin-root #pdf-preview-container iframe {
     width: 100%;
-    height: 500px;
+    height: 100%;
+    min-height: 400px;
     border: none;
+    background-color: #fff;
 }
 
-/* HTML preview specific styles */
-#pdf-plugin-root .html-preview {
+#pdf-plugin-root .pdf-html-preview {
     font-size: 12px;
     line-height: 1.4;
     text-align: left;
+    width: 100%;
+    padding: 16px;
+    background-color: #fff;
+    overflow-y: auto;
 }
 
-#pdf-plugin-root .html-preview section {
+#pdf-plugin-root .pdf-html-preview-banner {
+    background-color: var(--pdf-bg-soft);
+    color: var(--pdf-muted);
+    padding: 8px 12px;
+    margin-bottom: 14px;
+    border-radius: var(--pdf-radius);
+    font-size: 13px;
+    text-align: center;
+}
+
+#pdf-plugin-root .pdf-html-preview section {
     margin-bottom: 15px !important;
     page-break-inside: avoid;
 }
 
-/* Responsive adjustments */
+/* Body scroll lock while modal is open. Unscoped on purpose — needed to stop
+   the underlying form from scrolling behind the dialog. */
+body.pdf-modal-open {
+    overflow: hidden;
+}
+
 @media (max-width: 600px) {
-    #pdf-plugin-root .pdf-modal-content {
-        width: 95%;
-        margin: 2% auto;
-        padding: 15px;
+    #pdf-plugin-root .pdf-modal {
+        padding: 8px;
     }
-    
+
+    #pdf-plugin-root .pdf-modal-content {
+        max-width: calc(100vw - 16px);
+        margin: 2vh auto;
+        padding: 14px;
+        max-height: calc(100vh - 32px);
+    }
+
     #pdf-plugin-root .pdf-button-group {
         flex-direction: column;
     }
-    
+
     #pdf-plugin-root .pdf-btn {
         width: 100%;
     }
-    
+
     #pdf-plugin-root .pdf-modal-footer {
         flex-direction: column-reverse;
     }
-    
+
     #pdf-plugin-root .pdf-modal-footer .pdf-btn {
         width: 100%;
     }
