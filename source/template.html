@@ -1,22 +1,19 @@
 <div id="pdf-plugin-root">
     <div class="label default-question-text-size" dir="auto">{{{LABEL}}}</div>
 
-    <!-- If there is an image specified in the media:image column, show it here -->
     {{#MEDIAIMAGE}}
-        <img src="{{MEDIAIMAGE}}" alt="Media image" />
+        <img class="pdf-media-image" src="{{MEDIAIMAGE}}" alt="Media image" />
     {{/MEDIAIMAGE}}
 
-    <!-- If there is audio specified in the media:audio column, show it here -->
     {{#MEDIAAUDIO}}
-        <audio controls controlsList="nodownload">
+        <audio class="pdf-media-audio" controls controlsList="nodownload">
             <source src="{{MEDIAAUDIO}}">
             Your browser does not support the audio element.
         </audio>
     {{/MEDIAAUDIO}}
 
-    <!-- If there is a video specified in the media:video column, show it here -->
     {{#MEDIAVIDEO}}
-        <video width="100%" height="*" controls controlsList="nodownload">
+        <video class="pdf-media-video" controls controlsList="nodownload">
             <source src="{{MEDIAVIDEO}}">
             Your browser does not support the video tag.
         </video>
@@ -25,38 +22,54 @@
     <div class="hint default-hint-text-size" dir="auto">{{{HINT}}}</div>
 
     <div class="pdf-container">
-        <div class="pdf-button-group">
-            <button id="preview" type="button" class="pdf-btn pdf-preview-btn" title="Preview the PDF before downloading">
-                Preview PDF
+        <div id="pdf-button-group" class="pdf-button-group" role="group">
+            <button id="pdf-preview" type="button" class="pdf-btn pdf-btn-secondary default-answer-text-size" aria-busy="false">
+                <span class="pdf-btn-spinner" aria-hidden="true"></span>
+                <svg class="pdf-btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M12 5C5.5 5 2 12 2 12s3.5 7 10 7 10-7 10-7-3.5-7-10-7zm0 11.5A4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" fill="currentColor"/>
+                </svg>
+                <span class="pdf-btn-label">Preview</span>
             </button>
-            
-            <button id="create" type="button" class="pdf-btn pdf-create-btn" title="Generate and download the PDF">
-                Download PDF
+
+            <button id="pdf-create" type="button" class="pdf-btn pdf-btn-primary default-answer-text-size" aria-busy="false">
+                <span class="pdf-btn-spinner" aria-hidden="true"></span>
+                <svg class="pdf-btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42L11 13.6V4a1 1 0 0 1 1-1zM5 18a1 1 0 0 1 1 1v1h12v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1z" fill="currentColor"/>
+                </svg>
+                <span class="pdf-btn-label">Download</span>
             </button>
         </div>
-        
-        <div id="loading" class="pdf-loading" aria-live="polite">
-            <div class="pdf-spinner" aria-hidden="true"></div>
-            <span>Processing PDF...</span>
-        </div>
-        
-        <div id="result" class="pdf-result" aria-live="polite"></div>
-        <div id="error" class="pdf-error" role="alert" aria-live="assertive"></div>
+
+        <p id="pdf-unsupported-note" class="pdf-readonly-note default-answer-text-size" hidden></p>
+        <p id="pdf-readonly-note" class="pdf-readonly-note default-answer-text-size" hidden></p>
+        <p id="pdf-hint" class="pdf-hint default-answer-text-size"></p>
+
+        <div id="pdf-result" class="pdf-status pdf-status-success default-answer-text-size" role="status" aria-live="polite" hidden></div>
+        <div id="pdf-error" class="pdf-status pdf-status-error default-answer-text-size" role="alert" aria-live="assertive" hidden></div>
     </div>
 
-    <!-- Preview Modal -->
-    <div id="preview-modal" class="pdf-modal" role="dialog" aria-modal="true" aria-labelledby="pdf-preview-title">
-        <div class="pdf-modal-content">
+    <div id="pdf-preview-modal" class="pdf-modal" role="dialog" aria-modal="true" aria-labelledby="pdf-preview-title">
+        <div class="pdf-modal-content" role="document">
             <div class="pdf-modal-header">
-                <h2 id="pdf-preview-title">PDF Preview</h2>
-                <button type="button" class="close-modal" aria-label="Close preview">&times;</button>
+                <h2 id="pdf-preview-title" class="pdf-modal-title">PDF Preview</h2>
+                <button type="button" class="pdf-close-modal">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+                    </svg>
+                </button>
             </div>
             <div class="pdf-modal-body">
-                <div id="preview-container"></div>
+                <div id="pdf-preview-container"></div>
             </div>
             <div class="pdf-modal-footer">
-                <button id="download-from-preview" type="button" class="pdf-btn pdf-create-btn">Download</button>
-                <button id="close-preview" type="button" class="pdf-btn pdf-cancel-btn">Close</button>
+                <button id="pdf-close-preview" type="button" class="pdf-btn pdf-btn-neutral default-answer-text-size">Close</button>
+                <button id="pdf-download-from-preview" type="button" class="pdf-btn pdf-btn-primary default-answer-text-size" aria-busy="false">
+                    <span class="pdf-btn-spinner" aria-hidden="true"></span>
+                    <svg class="pdf-btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42L11 13.6V4a1 1 0 0 1 1-1zM5 18a1 1 0 0 1 1 1v1h12v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1z" fill="currentColor"/>
+                    </svg>
+                    <span class="pdf-btn-label">Download</span>
+                </button>
             </div>
         </div>
     </div>
